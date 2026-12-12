@@ -9,7 +9,7 @@ For more control over your form, you may provide these additional inputs:
 
 * `layout` array with a custom form layout (see Angular Schema Form's [form definitions](https://github.com/json-schema-form/angular-schema-form/blob/master/docs/index.md#form-definitions) for information about how to construct a form layout)
 * `data` object to populate the form with default or previously submitted values
-* `options` object to set any global options for the form
+* `options` object to set any global options for the form (see [Form options](/ajsf/guides/options/))
 * `widgets` object to add custom widgets
 * `externalSchemas` object to resolve external `$ref` values from schemas supplied by your application
 * `language` string to set the error message language (currently supports `de`, `en`, `es`, `fr`, `it`, `pt`, and `zh`)
