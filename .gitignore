@@ -7,6 +7,11 @@
 
 # dependencies
 /node_modules
+/website/node_modules
+
+# docs site
+/website/dist
+/website/.astro
 
 # IDEs and editors
 /.idea

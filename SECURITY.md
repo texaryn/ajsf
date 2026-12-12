@@ -37,10 +37,10 @@ public report exposes every user of the packages before a fix exists.
 
 Report it privately through GitHub private vulnerability reporting:
 
-1. Open the [Security tab](https://github.com/hamzahamidi/ajsf/security) of
+1. Open the [Security tab](https://github.com/texaryn/ajsf/security) of
    this repository.
 2. Select **Report a vulnerability**. The form is also reachable directly at
-   <https://github.com/hamzahamidi/ajsf/security/advisories/new>.
+   <https://github.com/texaryn/ajsf/security/advisories/new>.
 3. Describe the problem and submit the form.
 
 A useful report includes:

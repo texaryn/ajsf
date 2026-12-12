@@ -2,7 +2,7 @@
 
 [![Repository coverage, SonarQube Cloud](https://sonarcloud.io/api/project_badges/measure?project=hamzahamidi_ajsf&metric=coverage)](https://sonarcloud.io/summary/new_code?id=hamzahamidi_ajsf)
 
-PrimeNG framework for [AJSF](https://github.com/hamzahamidi/ajsf#readme), which builds Angular forms from JSON Schema.
+PrimeNG framework for [AJSF](https://texaryn.github.io/ajsf/), which builds Angular forms from JSON Schema.
 
 ## Getting started
 
@@ -78,4 +78,4 @@ This package takes the initial bundle of a new app to 1.55 MB, above the 1 MB `m
 
 PrimeNG 22 checks for a PrimeUI license key when the app starts. Without one it logs `[PrimeUI] PrimeUI license is not configured.` and shows an "Invalid PrimeUI License" notice in the corner of the page. That comes from PrimeNG, not from this package; PrimeNG's own documentation covers its license terms and how to configure a key.
 
-The [AJSF README](https://github.com/hamzahamidi/ajsf#readme) covers the other inputs and outputs, layouts, custom widgets and validation messages.
+The [AJSF documentation](https://texaryn.github.io/ajsf/) covers the other inputs and outputs, layouts, custom widgets and validation messages.

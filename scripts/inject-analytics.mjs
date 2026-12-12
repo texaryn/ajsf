@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 const root = 'dist/demo/api'
 const marker = 'data-google-analytics="portfolio"'
-const tag = `<script ${marker}>(function(){if(location.hostname!=='hamidihamza.com')return;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-TH8GG8HPH6');var script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id=G-TH8GG8HPH6';document.head.appendChild(script)})()</script>`
+const tag = `<script ${marker}>(function(){if(location.hostname!=='texaryn.github.io')return;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-TH8GG8HPH6');var script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id=G-TH8GG8HPH6';document.head.appendChild(script)})()</script>`
 
 async function inject(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {

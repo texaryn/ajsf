@@ -2,7 +2,7 @@
   "name": "@ajsf/core",
   "version": "22.6.0",
   "description": "Angular JSON Schema Form builder core",
-  "author": "https://github.com/hamzahamidi/ajsf/graphs/contributors",
+  "author": "https://github.com/texaryn/ajsf/graphs/contributors",
   "keywords": [
     "Angular",
     "ng",
@@ -19,10 +19,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hamzahamidi/ajsf.git"
+    "url": "git+https://github.com/texaryn/ajsf.git"
   },
   "bugs": {
-    "url": "https://github.com/hamzahamidi/ajsf/issues"
+    "url": "https://github.com/texaryn/ajsf/issues"
   },
   "funding": "https://github.com/sponsors/hamzahamidi",
   "private": false,

@@ -2,7 +2,7 @@
 
 [![Repository coverage, SonarQube Cloud](https://sonarcloud.io/api/project_badges/measure?project=hamzahamidi_ajsf&metric=coverage)](https://sonarcloud.io/summary/new_code?id=hamzahamidi_ajsf)
 
-Angular Material framework for [AJSF](https://github.com/hamzahamidi/ajsf#readme), which builds Angular forms from JSON Schema.
+Angular Material framework for [AJSF](https://texaryn.github.io/ajsf/), which builds Angular forms from JSON Schema.
 
 ## Getting started
 
@@ -56,4 +56,4 @@ Then render the form in the component's template:
 
 This package takes the initial bundle of a new app to 1.40 MB, above the 1 MB `maximumError` budget `ng new` writes into `angular.json`, so raise the `initial` budget of the `production` configuration, for example to `"maximumWarning": "2MB"` and `"maximumError": "2.5MB"`.
 
-The [AJSF README](https://github.com/hamzahamidi/ajsf#readme) covers the other inputs and outputs, layouts, custom widgets and validation messages.
+The [AJSF documentation](https://texaryn.github.io/ajsf/) covers the other inputs and outputs, layouts, custom widgets and validation messages.
