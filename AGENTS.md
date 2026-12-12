@@ -241,7 +241,7 @@ them per file, because both are deliberate:
 - **Never add `Co-Authored-By` or any agent attribution** to a commit message or a branch name.
 - Base branch is `main`.
 - Explain why in the commit body, not what. The diff already says what.
-- **Use SSH for git operations**, not HTTPS. `origin` is `git@github.com:hamzahamidi/ajsf.git`. An HTTPS push of anything under `.github/workflows/` is rejected unless the OAuth token carries the `workflow` scope, which the `gh` login does not have by default. SSH is not subject to that.
+- **Use SSH for git operations**, not HTTPS. `origin` is `git@github.com:texaryn/ajsf.git`. An HTTPS push of anything under `.github/workflows/` is rejected unless the OAuth token carries the `workflow` scope, which the `gh` login does not have by default. SSH is not subject to that.
 
 ## Writing style
 
@@ -393,7 +393,7 @@ Each of these cost real debugging time. They look like bugs in your code and are
 
   **Deprecate it straight away.** npm claims the `latest` dist-tag on a package's first publish whatever `--tag` says, so `latest` ends up on the empty stub and `npm install @ajsf/<name>` returns it. `latest` cannot be removed, only moved by a later stable release, and a release candidate goes to `next` rather than `latest`, so the stub can sit there for a while. Deprecating makes npm print a warning on install in the meantime.
 
-  Then add the trusted publisher at `npmjs.com/package/<name>/access` with publisher GitHub Actions, organisation `hamzahamidi`, repository `ajsf`, workflow `release.yml`, environment `npm-publish` (it must match `environment:` in the release job), and only the `npm publish` permission. The workflow takes over from the next version onwards.
+  Then add the trusted publisher at `npmjs.com/package/<name>/access` with publisher GitHub Actions, organisation `texaryn`, repository `ajsf`, workflow `release.yml`, environment `npm-publish` (it must match `environment:` in the release job), and only the `npm publish` permission. The workflow takes over from the next version onwards.
 
   Check whether a package still needs this with `npm view @ajsf/<name> version --prefer-online`. Do not trust a plain registry fetch straight after publishing: it returns 404 for several minutes while the package propagates, which looks exactly like a failed publish.
 

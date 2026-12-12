@@ -2,7 +2,7 @@
   "name": "ajsf-workspace",
   "private": true,
   "version": "0.0.0",
-  "author": "https://github.com/hamzahamidi/ajsf/graphs/contributors",
+  "author": "https://github.com/texaryn/ajsf/graphs/contributors",
   "description": "Angular JSON Schema Form workspace: builds the @ajsf packages and the demo",
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0",
@@ -30,12 +30,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hamzahamidi/ajsf.git"
+    "url": "git+https://github.com/texaryn/ajsf.git"
   },
   "bugs": {
-    "url": "https://github.com/hamzahamidi/ajsf/issues"
+    "url": "https://github.com/texaryn/ajsf/issues"
   },
-  "homepage": "https://github.com/hamzahamidi/ajsf#readme",
+  "homepage": "https://github.com/texaryn/ajsf#readme",
   "scripts": {
     "ng": "ng",
     "prestart": "npm run build:libs",
