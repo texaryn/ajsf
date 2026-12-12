@@ -40,6 +40,7 @@ export default defineConfig({
           items: [
             { slug: 'guides/usage' },
             { slug: 'guides/inputs-and-outputs' },
+            { slug: 'guides/options' },
             { slug: 'guides/json-schema' },
             { slug: 'guides/validation-messages' },
             { slug: 'guides/widgets' },

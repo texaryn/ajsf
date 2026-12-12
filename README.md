@@ -96,6 +96,7 @@ The `@ajsf` major equals the Angular major it targets. For an older Angular, ins
 - [Installation](https://texaryn.github.io/ajsf/guides/installation/): every framework, standalone and `NgModule` setup, build settings
 - [Rendering a form](https://texaryn.github.io/ajsf/guides/usage/): from a schema, from data alone, or from a layout alone
 - [Inputs and outputs](https://texaryn.github.io/ajsf/guides/inputs-and-outputs/): layouts, wizards, conditions, compatibility modes, debugging
+- [Form options](https://texaryn.github.io/ajsf/guides/options/): every `options` key and its default
 - [JSON Schema support](https://texaryn.github.io/ajsf/guides/json-schema/): supported drafts and known limits
 - [Validation messages](https://texaryn.github.io/ajsf/guides/validation-messages/), [widgets](https://texaryn.github.io/ajsf/guides/widgets/) and [frameworks](https://texaryn.github.io/ajsf/guides/frameworks/)
 - [API reference](https://texaryn.github.io/ajsf/api/), [release notes](https://github.com/texaryn/ajsf/releases) and [major upgrade notes](https://github.com/texaryn/ajsf/tree/main/docs/release-notes)
