@@ -6,24 +6,29 @@ From 14.0.0 onward, the package major equals the Angular major it targets: @ajsf
 
 ## Docs
 
-- [README](https://github.com/hamzahamidi/ajsf#readme): what AJSF is, the six packages, and how to render a form with the json-schema-form component
-- [Installation](https://github.com/hamzahamidi/ajsf#installation): which package to install for each UI library, the Angular Material peers (@angular/material and @angular/cdk), importing the framework module in a standalone component (or an NgModule), the production bundle budget, and a link to the separate PrimeNG setup guide
-- [Version compatibility](https://github.com/hamzahamidi/ajsf#version-compatibility): how @ajsf majors map to Angular majors
-- [JSON Schema versions](https://github.com/hamzahamidi/ajsf#json-schema-versions): supported drafts and known limits
-- [API reference](https://hamidihamza.com/ajsf/api/): generated from the public_api.ts entry point of each package
+- [Introduction](https://texaryn.github.io/ajsf/): what AJSF is and the six packages
+- [Installation](https://texaryn.github.io/ajsf/guides/installation/): which package to install for each UI library, the Angular Material peers (@angular/material and @angular/cdk), importing the framework module in a standalone component (or an NgModule), the production bundle budget, and a link to the separate PrimeNG setup guide
+- [Versions](https://texaryn.github.io/ajsf/guides/versions/): how @ajsf majors map to Angular majors, and upgrading from 0.8.0
+- [Rendering a form](https://texaryn.github.io/ajsf/guides/usage/): the json-schema-form component from a schema, from data alone or from a layout alone
+- [Inputs and outputs](https://texaryn.github.io/ajsf/guides/inputs-and-outputs/): every input and output, wizard layouts, layout conditions, compatibility modes and debugging
+- [JSON Schema support](https://texaryn.github.io/ajsf/guides/json-schema/): supported drafts and known limits
+- [Validation messages](https://texaryn.github.io/ajsf/guides/validation-messages/): custom messages and the values each error exposes
+- [Widgets](https://texaryn.github.io/ajsf/guides/widgets/): file fields and custom widgets
+- [Frameworks](https://texaryn.github.io/ajsf/guides/frameworks/): custom frameworks and external assets
+- [API reference](https://texaryn.github.io/ajsf/api/): generated from the public_api.ts entry point of each package
 
 ## Release notes
 
-- [GitHub releases](https://github.com/hamzahamidi/ajsf/releases): one page per @ajsf release from v14.0.0
-- [Major upgrade notes](https://github.com/hamzahamidi/ajsf/tree/main/docs/release-notes): what changes for a project moving to Angular 19, 20, 21 or 22; there are no notes for earlier majors
+- [GitHub releases](https://github.com/texaryn/ajsf/releases): one page per @ajsf release from v14.0.0
+- [Major upgrade notes](https://github.com/texaryn/ajsf/tree/main/docs/release-notes): what changes for a project moving to Angular 19, 20, 21 or 22; there are no notes for earlier majors
 
 ## Playground
 
-- [Live playground](https://hamidihamza.com/ajsf/): 71 example schemas, each rendered with any of the supported frameworks
+- [Live playground](https://texaryn.github.io/ajsf/playground/): 71 example schemas, each rendered with any of the supported frameworks
 
 ## Optional
 
-- [@ajsf/material README](https://github.com/hamzahamidi/ajsf/blob/main/projects/ajsf-material/README.md): Angular Material setup
-- [@ajsf/primeng README](https://github.com/hamzahamidi/ajsf/blob/main/projects/ajsf-primeng/README.md): PrimeNG setup
-- [@ajsf/bootstrap5 README](https://github.com/hamzahamidi/ajsf/blob/main/projects/ajsf-bootstrap5/README.md): Bootstrap 5 setup, including the bootstrap package and its stylesheet
-- [Contributing](https://github.com/hamzahamidi/ajsf/blob/main/CONTRIBUTING.md): reporting issues, running the workspace and its tests, and commit conventions
+- [@ajsf/material README](https://github.com/texaryn/ajsf/blob/main/projects/ajsf-material/README.md): Angular Material setup
+- [@ajsf/primeng README](https://github.com/texaryn/ajsf/blob/main/projects/ajsf-primeng/README.md): PrimeNG setup
+- [@ajsf/bootstrap5 README](https://github.com/texaryn/ajsf/blob/main/projects/ajsf-bootstrap5/README.md): Bootstrap 5 setup, including the bootstrap package and its stylesheet
+- [Contributing](https://github.com/texaryn/ajsf/blob/main/CONTRIBUTING.md): reporting issues, running the workspace and its tests, and commit conventions
