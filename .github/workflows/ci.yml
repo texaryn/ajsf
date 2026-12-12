@@ -39,6 +39,11 @@ jobs:
       run: npm run test:scripts
     - name: Build libs and demo
       run: npm run build:demo
+    - name: Build and link-check the docs site
+      if: matrix.node-version == '24.x'
+      run: |
+        npm ci --prefix website
+        npm run build:site
     - name: Test libs
       # One implementation for CI and `npm run coverage`, because the Vitest
       # path needs orchestration that cannot be expressed as configuration:

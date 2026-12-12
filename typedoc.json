@@ -17,7 +17,8 @@
   "excludeInternal": true,
   "excludeExternals": true,
   "navigationLinks": {
-    "Playground": "https://hamidihamza.com/ajsf/",
-    "GitHub": "https://github.com/hamzahamidi/ajsf"
+    "Documentation": "https://texaryn.github.io/ajsf/",
+    "Playground": "https://texaryn.github.io/ajsf/playground/",
+    "GitHub": "https://github.com/texaryn/ajsf"
   }
 }

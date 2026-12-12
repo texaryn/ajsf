@@ -38,10 +38,9 @@ following the release notes for that major, and runs a production build. Pass
 `--keep` to leave the project behind for inspection. The release workflow runs
 it in `verify`, so a publish is gated on the packages being installable.
 
-`docs:api` runs TypeDoc from `typedoc.json` and writes into `dist/demo/api`,
-which `deploy.yml` publishes as https://hamidihamza.com/ajsf/api/. `build:demo`
-runs it last because the application builder empties `dist/demo` first;
-`build:demo-only` does not run it.
+`docs:api` runs TypeDoc from `typedoc.json` and writes into `dist/demo/api`.
+`build:demo` runs it last because the application builder empties `dist/demo`
+first; `build:demo-only` does not run it.
 
 `tsconfig.typedoc.json` maps `@ajsf/core` to its source rather than to `dist`,
 so the reference builds without `build:libs` and framework pages link to the
@@ -85,6 +84,37 @@ component imports all six framework packages into one bundle, which no real
 consumer does, and that alone is 2.29 MB against the scaffold's 1 MB error
 threshold. The script deletes the budgets for that reason. Do not chase the
 number.
+
+## Documentation site
+
+`website/` is an Astro Starlight site with its own `package.json` and
+lockfile, kept out of the Angular workspace so its dependencies never enter
+the library lockfile. The guides live in `website/src/content/docs`. The root
+README stays short and links into them.
+
+```bash
+npm ci --prefix website      # once
+npm run build:demo           # playground and API reference into dist/demo
+npm run build:site           # docs, then compose and link check into dist/site
+npm --prefix website run dev # docs only, with live reload
+```
+
+`deploy.yml` publishes `dist/site` to https://texaryn.github.io/ajsf/: the docs
+at the root, the playground at `/ajsf/playground/` and the API reference at
+`/ajsf/api/`. `site.config.mjs` at the root owns the base path and both
+mounts; the Astro config, `scripts/compose-site.mjs` and
+`scripts/check-site-links.mjs` import it, so never write those paths out
+again in build code.
+
+Two link checks run, because each build sees only its own pages.
+`starlight-links-validator` checks links between docs pages and skips the
+playground and API mounts. `check-site-links.mjs` checks every absolute link
+in the composed artifact, which is the only place a docs link into
+`/ajsf/api/` can be resolved.
+
+Old playground links were the site root with `?set=` and `?example=`. A head
+script in `website/astro.config.mjs` forwards those to `/ajsf/playground/`
+with the query intact.
 
 ## Versioning
 

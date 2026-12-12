@@ -2,7 +2,7 @@
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "AJSF (Angular JSON Schema Form)",
   "description": "Builds Angular forms from JSON Schema. @ajsf/core renders plain HTML widgets, @ajsf/material and @ajsf/primeng supply their own, and the Bootstrap 3, 4 and 5 packages mostly restyle the core widgets.",
-  "folders": ["projects", "docs/release-notes"],
+  "folders": ["projects", "docs/release-notes", "website/src/content/docs"],
   "excludeFolders": ["demo", "docs/superpowers", "scripts", "testing"],
   "excludeFiles": ["AGENTS.md", "CLAUDE.md", "CONTRIBUTING.md"],
   "rules": [

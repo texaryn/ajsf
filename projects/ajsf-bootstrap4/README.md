@@ -2,7 +2,7 @@
 
 [![Repository coverage, SonarQube Cloud](https://sonarcloud.io/api/project_badges/measure?project=hamzahamidi_ajsf&metric=coverage)](https://sonarcloud.io/summary/new_code?id=hamzahamidi_ajsf)
 
-Bootstrap 4 framework for [AJSF](https://github.com/hamzahamidi/ajsf#readme), which builds Angular forms from JSON Schema.
+Bootstrap 4 framework for [AJSF](https://texaryn.github.io/ajsf/), which builds Angular forms from JSON Schema.
 
 ## Getting started
 
@@ -64,7 +64,7 @@ Then render the form in the component's template:
 
 To try the library without installing Bootstrap, bind `[loadExternalAssets]="true"` on `<json-schema-form>` instead, which loads Bootstrap 4 from a CDN. Load the assets yourself in production.
 
-The [AJSF README](https://github.com/hamzahamidi/ajsf#readme) covers the other inputs and outputs, layouts, custom widgets and validation messages.
+The [AJSF documentation](https://texaryn.github.io/ajsf/) covers the other inputs and outputs, layouts, custom widgets and validation messages.
 
 ## Bootstrap 4 markup, corrected in 20.1.0
 

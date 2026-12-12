@@ -1,0 +1,62 @@
+---
+title: Angular JSON Schema Form
+description: Build Angular 22 forms from JSON Schema with Material, PrimeNG, Bootstrap or plain HTML.
+template: splash
+hero:
+  tagline: Turn a JSON Schema into a validated Angular 22 form with one component. Render it with Angular Material, PrimeNG, Bootstrap 3, 4 or 5, or plain HTML.
+  image:
+    file: ../../assets/ajsf-mark.svg
+  actions:
+    - text: Install
+      link: /ajsf/guides/installation/
+      icon: right-arrow
+    - text: Open the playground
+      link: /ajsf/playground/
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components'
+
+<CardGrid>
+  <Card title="One component" icon="puzzle">
+    `<json-schema-form>` builds the controls, the layout and the validation from your schema, and emits the data on submit.
+  </Card>
+  <Card title="Six renderers" icon="seti:css">
+    `@ajsf/material`, `@ajsf/primeng`, `@ajsf/bootstrap3`, `@ajsf/bootstrap4`, `@ajsf/bootstrap5`, or `@ajsf/core` alone for plain HTML.
+  </Card>
+  <Card title="Angular 22" icon="approve-check">
+    Standalone components and zoneless change detection, with no `@angular/animations` and no `zone.js` required.
+  </Card>
+  <Card title="Familiar inputs" icon="random">
+    Mostly API compatible with Angular Schema Form, React JSON Schema Form and JSON Form, so existing schemas and layouts carry over.
+  </Card>
+</CardGrid>
+
+## Packages
+
+| Package | Renders with |
+| --- | --- |
+| [`@ajsf/core`](https://www.npmjs.com/package/@ajsf/core) | Plain HTML. Every other package depends on it. |
+| [`@ajsf/material`](https://www.npmjs.com/package/@ajsf/material) | [Angular Material](https://material.angular.dev) |
+| [`@ajsf/primeng`](https://www.npmjs.com/package/@ajsf/primeng) | [PrimeNG](https://primeng.org) |
+| [`@ajsf/bootstrap3`](https://www.npmjs.com/package/@ajsf/bootstrap3) | Bootstrap 3 |
+| [`@ajsf/bootstrap4`](https://www.npmjs.com/package/@ajsf/bootstrap4) | Bootstrap 4 |
+| [`@ajsf/bootstrap5`](https://www.npmjs.com/package/@ajsf/bootstrap5) | Bootstrap 5 |
+
+All six release together, and the `@ajsf` major equals the Angular major it targets. See [Versions](/ajsf/guides/versions/).
+
+## Related libraries
+
+AJSF is a [JSON Schema](https://json-schema.org) form builder for Angular, similar to, and mostly API compatible with:
+
+* [JSON Schema Form](https://github.com/json-schema-form)'s [Angular Schema Form](http://schemaform.io) for [AngularJS](https://angularjs.org) ([examples](http://schemaform.io/examples/bootstrap-example.html))
+* [Mozilla](https://blog.mozilla.org/services/)'s [React JSON Schema Form](https://github.com/rjsf-team/react-jsonschema-form) for [React](https://react.dev) ([examples](https://rjsf-team.github.io/react-jsonschema-form/))
+* [Joshfire](http://www.joshfire.com)'s [JSON Form](http://github.com/joshfire/jsonform/wiki) for [jQuery](https://jquery.com) ([examples](http://ulion.github.io/jsonform/playground/))
+
+AJSF is a continuation of [dschnelldavis/Angular2-json-schema-form](https://github.com/dschnelldavis/angular2-json-schema-form) and is not affiliated with any organization.
+
+<CardGrid>
+  <LinkCard title="Playground" description="More than 70 example schemas, each rendered with any of the six frameworks." href="/ajsf/playground/" />
+  <LinkCard title="API reference" description="Generated from the public exports of the six packages." href="/ajsf/api/" />
+</CardGrid>
