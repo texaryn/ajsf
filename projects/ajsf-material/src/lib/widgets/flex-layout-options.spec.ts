@@ -49,6 +49,22 @@ describe('flex layout options', () => {
     expect(item.style.maxWidth).toEqual('');
   });
 
+  it('reads a unitless fxFlex as a percentage, as the directive did', () => {
+    const item = itemFor({ fxFlex: '30' });
+    expect(item.style.flexBasis).toEqual('30%');
+    expect(item.style.maxWidth).toEqual('30%');
+  });
+
+  it('reads a numeric fxFlex as a percentage', () => {
+    const item = itemFor({ fxFlex: 25 });
+    expect(item.style.flexBasis).toEqual('25%');
+    expect(item.style.maxWidth).toEqual('25%');
+  });
+
+  it('reads a unitless fxFlexOffset as a percentage', () => {
+    expect(itemFor({ fxFlexOffset: '10' }).style.marginLeft).toEqual('10%');
+  });
+
   it('applies fxFlexOrder as order', () => {
     expect(itemFor({ fxFlexOrder: '2' }).style.order).toEqual('2');
   });

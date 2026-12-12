@@ -40,22 +40,27 @@ export class FlexLayoutRootComponent {
     this.jsf.removeItem(item);
   }
 
-  // fxFlex="30%" and friends used to come from @angular/flex-layout, which is
-  // deprecated and has no Angular 16+ release. These translate the same option
-  // values to the CSS the directives were compiling to, so schemas that set
-  // fxFlex, fxFlexOrder, fxFlexOffset or fxFlexAlign keep working unchanged.
+  // These reproduce the CSS @angular/flex-layout's fx* directives compiled to,
+  // including reading a bare number in fxFlex or fxFlexOffset as a percentage.
   private static readonly SELF_ALIGN = {
     start: 'flex-start', end: 'flex-end', center: 'center',
     baseline: 'baseline', stretch: 'stretch',
   };
 
+  private static percentIfUnitless(value: any): string {
+    if (value === undefined || value === null || value === '') { return null; }
+    const text = `${value}`.trim();
+    return /^\d+(\.\d+)?$/.test(text) ? `${text}%` : text;
+  }
+
   getFlexBasis(node: any): string {
-    return node?.options?.fxFlex || this.getFlexAttribute(node, 'flex-basis');
+    return FlexLayoutRootComponent.percentIfUnitless(node?.options?.fxFlex) ||
+      this.getFlexAttribute(node, 'flex-basis');
   }
 
   getMaxWidth(node: any): string {
-    const fxFlex = node?.options?.fxFlex;
-    return fxFlex && `${fxFlex}`.trim().endsWith('%') ? fxFlex : null;
+    const fxFlex = FlexLayoutRootComponent.percentIfUnitless(node?.options?.fxFlex);
+    return fxFlex?.endsWith('%') ? fxFlex : null;
   }
 
   getAlignSelf(node: any): string {
@@ -70,7 +75,7 @@ export class FlexLayoutRootComponent {
   }
 
   getOffset(node: any): string {
-    return node?.options?.fxFlexOffset || null;
+    return FlexLayoutRootComponent.percentIfUnitless(node?.options?.fxFlexOffset);
   }
 
   // Set attributes for flexbox child
