@@ -231,6 +231,30 @@ describe('JsonSchemaFormComponent input updates', () => {
     fixture.destroy();
   });
 
+  it('shows validation messages in the new language after the language input changes', () => {
+    const fixture = createComponent();
+    const component = fixture.componentInstance;
+    component.schema = {
+      type: 'object',
+      properties: { name: { type: 'string', minLength: 3 } },
+    };
+    component.data = { name: 'A' };
+    component.language = 'en';
+    fixture.detectChanges();
+
+    const nameOptions = () => component.jsf.layout
+      .find(node => node.name === 'name').options;
+    expect(nameOptions().validationMessages.minLength).toMatch(/^Must be/);
+
+    fixture.componentRef.setInput('language', 'fr');
+    fixture.detectChanges();
+
+    expect(component.jsf.formOptions.defautWidgetOptions.validationMessages.minLength)
+      .toMatch(/^Doit avoir/);
+    expect(nameOptions().validationMessages.minLength).toMatch(/^Doit avoir/);
+    fixture.destroy();
+  });
+
   it('notifies registered callbacks when a non-value input changes', () => {
     const fixture = createComponent();
     const component = fixture.componentInstance;
