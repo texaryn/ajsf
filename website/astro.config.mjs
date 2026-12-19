@@ -53,6 +53,7 @@ export default defineConfig({
             { label: 'Playground', link: `/${PLAYGROUND_MOUNT}/`, attrs: { target: '_self' } },
             { label: 'API reference', link: `/${API_MOUNT}/`, attrs: { target: '_self' } },
             { slug: 'reference/repository' },
+            { slug: 'reference/used-by' },
           ],
         },
       ],

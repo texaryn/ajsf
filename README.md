@@ -101,6 +101,10 @@ The `@ajsf` major equals the Angular major it targets. For an older Angular, ins
 - [Validation messages](https://texaryn.github.io/ajsf/guides/validation-messages/), [widgets](https://texaryn.github.io/ajsf/guides/widgets/) and [frameworks](https://texaryn.github.io/ajsf/guides/frameworks/)
 - [API reference](https://texaryn.github.io/ajsf/api/), [release notes](https://github.com/texaryn/ajsf/releases) and [major upgrade notes](https://github.com/texaryn/ajsf/tree/main/docs/release-notes)
 
+## Used by
+
+[GovPay Portal](https://github.com/link-it/govpay-portal), [GeoNature-citizen](https://github.com/PnX-SI/GeoNature-citizen), [Stratos](https://github.com/cloudfoundry-community/stratos), [Sunbird RC](https://github.com/Sunbird-RC/sunbird-rc-ui), [TIBCO Cloud Composer](https://github.com/TIBCOSoftware/TCSTK-Angular), [XME.digital](https://github.com/xm-online/xm-webapp), [m9sweeper](https://github.com/m9sweeper/m9sweeper) and [more](https://texaryn.github.io/ajsf/reference/used-by/).
+
 ## Contributing
 
 See the [contributing guide](https://github.com/texaryn/ajsf/blob/main/CONTRIBUTING.md). AJSF continues [dschnelldavis/Angular2-json-schema-form](https://github.com/dschnelldavis/angular2-json-schema-form) and is not affiliated with any organization.
