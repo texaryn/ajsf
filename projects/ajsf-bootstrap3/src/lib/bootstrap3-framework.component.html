@@ -2,9 +2,9 @@
   [class]="options?.htmlClass || ''"
   [class.has-feedback]="options?.feedback && options?.isInputWidget &&
         (formControl?.touched || formControl?.dirty || options?.feedbackOnRender)"
-  [class.has-error]="options?.enableErrorState && formControl?.errors &&
+  [class.has-error]="options?.enableErrorState && formControl?.errors && showState('errors') &&
         (formControl?.touched || formControl?.dirty || options?.feedbackOnRender)"
-  [class.has-success]="options?.enableSuccessState && !formControl?.errors &&
+  [class.has-success]="options?.enableSuccessState && !formControl?.errors && showState('success') &&
         (formControl?.touched || formControl?.dirty || options?.feedbackOnRender)">
 
   @if (showRemoveButton) {
@@ -61,8 +61,8 @@
     !options?.fieldAddonRight && !layoutNode.arrayItem &&
     (formControl?.touched || formControl?.dirty || options?.feedbackOnRender)) {
     <span
-      [class.glyphicon-ok]="options?.enableSuccessState && !formControl?.errors"
-      [class.glyphicon-remove]="options?.enableErrorState && formControl?.errors"
+      [class.glyphicon-ok]="options?.enableSuccessState && !formControl?.errors && showState('success')"
+      [class.glyphicon-remove]="options?.enableErrorState && formControl?.errors && showState('errors')"
       aria-hidden="true"
     class="form-control-feedback glyphicon"></span>
   }

@@ -379,9 +379,7 @@ export class JsonSchemaFormComponent implements ControlValueAccessor, OnChanges,
       // console.log('schemaRecursiveRefMap', this.jsf.schemaRecursiveRefMap);
       // console.log('dataRecursiveRefMap', this.jsf.dataRecursiveRefMap);
 
-      if (this.debug || this.jsf.formOptions.debug) {
-        this.debugOutput = '';
-      }
+      this.updateDebugOutput();
       this.formInitialized = true;
     }
   }
@@ -708,6 +706,16 @@ export class JsonSchemaFormComponent implements ControlValueAccessor, OnChanges,
     );
   }
 
+  private updateDebugOutput() {
+    if (!this.debug && !this.jsf.formOptions.debug) { return; }
+    this.debugOutput = JSON.stringify({
+      data: this.objectWrap ? this.jsf.data?.['1'] : this.jsf.data,
+      isValid: this.jsf.isValid,
+      validationErrors: this.jsf.validationErrors,
+    }, null, 2);
+    this.changeDetector.markForCheck();
+  }
+
   private activateForm() {
     this.unsubscribeOnActivateForm$.next();
     // If 'schema' not initialized
@@ -755,6 +763,7 @@ export class JsonSchemaFormComponent implements ControlValueAccessor, OnChanges,
 
       // Subscribe to form changes to output live data, validation, and errors
       this.jsf.dataChanges.pipe(takeUntil(this.unsubscribeOnActivateForm$)).subscribe(data => {
+        this.updateDebugOutput();
         this.onChanges.emit(this.objectWrap ? data['1'] : data);
         if (this.formValuesInput?.length && !this.formValuesInput.includes('.')) {
           this[`${this.formValuesInput}Change`].emit(this.objectWrap ? data['1'] : data);

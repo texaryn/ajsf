@@ -173,7 +173,7 @@ Bidirectional data binding works with the `data`, `model`, `ngModel`, and `formD
 
 Finally, Angular JSON Schema Form includes some additional inputs and outputs for debugging:
 
-* `debug` input: activates debugging mode.
+* `debug` input: shows the current data, validity and validation errors under the form, updated as the user types.
 * `loadExternalAssets` input: loads the external JavaScript and CSS the selected framework needs from a CDN. Useful while trying the library out, but not reliable enough for production, where you should load those assets yourself. If the console reports that an asset failed to load (jQuery, for example, which Bootstrap 3 needs), reloading the page usually fixes it.
 * `formSchema` and `formLayout` outputs: return the final schema and layout used to build the form. That shows how your inputs were modified, or, if you gave none, the ones generated from your data.
 

@@ -699,7 +699,8 @@ export class JsonSchemaFormService {
   }
 
   setItemTitle(ctx: any) {
-    return !ctx.options.title && /^(\d+|-)$/.test(ctx.layoutNode.name)
+    return !ctx.options.title &&
+      (this.formOptions?.supressPropertyTitles || /^(\d+|-)$/.test(ctx.layoutNode.name))
       ? null
       : this.parseText(
         ctx.options.title || toTitleCase(ctx.layoutNode.name),
@@ -762,26 +763,13 @@ export class JsonSchemaFormService {
       ctx.controlName = this.getFormControlName(ctx);
       ctx.controlValue = ctx.formControl.value;
       ctx.controlDisabled = ctx.formControl.disabled;
-      ctx.options.errorMessage =
-        ctx.formControl.status === 'VALID'
-          ? null
-          : this.formatErrors(
-            ctx.formControl.errors,
-            ctx.options.validationMessages
-          );
+      ctx.options.errorMessage = this.controlErrorMessage(ctx, ctx.formControl.status);
       ctx.options.showErrors =
         this.formOptions.validateOnRender === true ||
         (this.formOptions.validateOnRender === 'auto' &&
           hasValue(ctx.controlValue));
       ctx.formControl.statusChanges.subscribe(
-        status =>
-          (ctx.options.errorMessage =
-            status === 'VALID'
-              ? null
-              : this.formatErrors(
-                ctx.formControl.errors,
-                ctx.options.validationMessages
-              ))
+        status => (ctx.options.errorMessage = this.controlErrorMessage(ctx, status))
       );
       ctx.formControl.valueChanges.subscribe(value => {
         if (value) {
@@ -799,6 +787,15 @@ export class JsonSchemaFormService {
       }
     }
     return ctx.boundControl;
+  }
+
+  private controlErrorMessage(ctx: any, status: string): string {
+    if (status === 'VALID' ||
+      (ctx.formControl.pristine && this.formOptions.pristine?.errors === false)
+    ) {
+      return null;
+    }
+    return this.formatErrors(ctx.formControl.errors, ctx.options.validationMessages);
   }
 
   formatErrors(errors: any, validationMessages: any = {}): string {
@@ -1083,7 +1080,9 @@ export class JsonSchemaFormService {
     if (name) {
       newLayoutNode.name = name;
       newLayoutNode.dataPointer += '/' + JsonPointer.escape(name);
-      newLayoutNode.options.title = fixTitle(name);
+      if (!this.formOptions.supressPropertyTitles) {
+        newLayoutNode.options.title = fixTitle(name);
+      }
     }
 
     // Add the new layoutNode to the form layout

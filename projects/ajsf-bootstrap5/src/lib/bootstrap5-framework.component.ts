@@ -148,12 +148,24 @@ export class Bootstrap5FrameworkComponent implements OnInit, OnChanges {
 
   private subscribeToControlEvents() {
     if (!this.formControl) { return; }
+    this.debug = !!this.options.debug;
     this.updateHelpBlock(this.formControl.status);
+    this.updateDebugOutput();
     // events, not statusChanges: a blur marks the control touched without changing its status.
-    this.formControl.events.subscribe(() => this.updateHelpBlock(this.formControl.status));
-    if (this.options.debug) {
-      this.debugOutput = '';
-    }
+    this.formControl.events.subscribe(() => {
+      this.updateHelpBlock(this.formControl.status);
+      this.updateDebugOutput();
+    });
+  }
+
+  private updateDebugOutput() {
+    if (!this.debug) { return; }
+    this.debugOutput = JSON.stringify(
+      { value: this.formControl.value, errors: this.formControl.errors }, null, 2);
+  }
+
+  showState(state: 'errors' | 'success'): boolean {
+    return !!this.formControl?.dirty || this.jsf.formOptions?.pristine?.[state] !== false;
   }
 
   private applyWidgetStyles() {
@@ -245,7 +257,7 @@ export class Bootstrap5FrameworkComponent implements OnInit, OnChanges {
 
   updateHelpBlock(status) {
     this.errorMessage = status === 'INVALID' &&
-    this.options.enableErrorState && this.formControl.errors &&
+    this.options.enableErrorState && this.formControl.errors && this.showState('errors') &&
     (this.formControl.touched || this.formControl.dirty || this.options.feedbackOnRender) ?
       this.jsf.formatErrors(this.formControl.errors, this.options.validationMessages) : null;
     this.options.helpBlock = this.errorMessage || this.options.description || this.options.help || null;
