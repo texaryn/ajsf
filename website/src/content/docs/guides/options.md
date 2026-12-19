@@ -19,8 +19,8 @@ Pass options through the `options` input, or as `options` inside the combined `f
 | `addSubmit` | `'auto'` | `true` or `'auto'` appends a Submit button when the layout has no `submit` item, including a custom layout. `false` never adds one. |
 | `autocomplete` | `true` | Sets `autocomplete="on"` or `"off"` on the `<form>` element. |
 | `disableInvalidSubmit` | `true` | Disables the submit button while the form is invalid. A submit item with its own `disabled` option keeps that value. |
-| `formDisabled` | `false` | Disables every field, hides array add, remove and reorder controls, and disables the submit and reset buttons. Values stay in the data. Disabling the form through `ngModel` or a reactive form control has the same effect, and keeps values the user has typed. |
-| `formReadonly` | `false` | Makes every field read only and hides array add, remove and reorder controls, overriding `readonly: false` on a layout item. Buttons stay enabled. In Bootstrap and the plain framework, selects, checkboxes and radios ignore `readonly`, as they do for the per-field option. |
+| `formDisabled` | `false` | Disables every field and the array add button, hides array remove and reorder controls, and disables the submit and reset buttons. Values stay in the data. Disabling the form through `ngModel` or a reactive form control has the same effect, and keeps values the user has typed. |
+| `formReadonly` | `false` | Applies `readonly` to every field, overriding `readonly: false` on a layout item, so the array add button is disabled and remove and reorder controls are hidden. Submit and other buttons stay enabled. |
 | `returnEmptyFields` | `false` | `true` keeps empty fields in the submitted data, as `""`, `0`, `null` or an empty container depending on the type. Those values can fail `format`, `enum`, `minLength` or `minimum`, which makes the form invalid. `defautWidgetOptions.returnEmptyFields` is read when this key is not set. |
 | `setSchemaDefaults` | `'auto'` | Fills schema `default` values into the form. `'auto'` fills them only when no data was given, `true` always fills them, `false` never does. |
 | `setLayoutDefaults` | `'auto'` | Applies `default` values set on layout items, with the same three values. `'auto'` also applies them to new array items. |
@@ -40,7 +40,7 @@ These keys sit under `defautWidgetOptions` and apply to every item. A single ite
 | `addable` | `true` | `false` removes the add button from arrays and `$ref` items. |
 | `orderable` | `true` | `false` turns off drag reordering of array items. |
 | `removable` | `true` | `false` removes the remove button from array items. |
-| `readonly` | `false` | Renders controls read only. Their values are still submitted. |
+| `readonly` | `false` | Renders controls read only. Selects, checkboxes and radios, which have no read only state, render disabled. Their values are still submitted. |
 | `notitle` | `false` | Hides the label. Material and PrimeNG show the title as a placeholder instead. |
 | `validationMessages` | from `language` | Custom error messages. See [Validation messages](/ajsf/guides/validation-messages/). |
 | `enableErrorState` | `true` | Bootstrap only: marks invalid fields with the framework's error class. |

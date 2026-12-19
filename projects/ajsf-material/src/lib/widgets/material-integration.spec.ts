@@ -324,6 +324,9 @@ describe('Material form-wide disabled and readonly', () => {
     fixture.nativeElement.querySelector('input[name="name"]');
   const submitButton = (fixture: ComponentFixture<OptionsHostComponent>): HTMLButtonElement =>
     fixture.nativeElement.querySelector('button[type="submit"]');
+  const addButton = (fixture: ComponentFixture<OptionsHostComponent>): HTMLButtonElement =>
+    Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>)
+      .find(button => /Add/.test(button.textContent));
   const removeButtons = (fixture: ComponentFixture<OptionsHostComponent>) =>
     fixture.nativeElement.querySelectorAll('.close-button, button[aria-label="Remove"]');
 
@@ -332,6 +335,7 @@ describe('Material form-wide disabled and readonly', () => {
     expect(nameInput(fixture).disabled).toBe(false);
     expect(nameInput(fixture).readOnly).toBe(false);
     expect(removeButtons(fixture).length).toBeGreaterThan(0);
+    expect(addButton(fixture).disabled).toBe(false);
     expect(submitButton(fixture).disabled).toBe(false);
   });
 
@@ -340,6 +344,7 @@ describe('Material form-wide disabled and readonly', () => {
     expect(nameInput(fixture).disabled).toBe(true);
     expect(nameInput(fixture).value).toBe('Ada');
     expect(removeButtons(fixture)).toHaveLength(0);
+    expect(addButton(fixture).disabled).toBe(true);
     expect(submitButton(fixture).disabled).toBe(true);
   });
 
@@ -348,6 +353,7 @@ describe('Material form-wide disabled and readonly', () => {
     expect(nameInput(fixture).readOnly).toBe(true);
     expect(nameInput(fixture).disabled).toBe(false);
     expect(removeButtons(fixture)).toHaveLength(0);
+    expect(addButton(fixture).disabled).toBe(true);
     expect(submitButton(fixture).disabled).toBe(false);
   });
 });

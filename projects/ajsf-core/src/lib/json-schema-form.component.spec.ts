@@ -497,4 +497,77 @@ describe('JsonSchemaFormComponent form-wide disabled and readonly', () => {
     expect(fixture.componentInstance.control.value).toEqual({ name: 'Grace' });
     fixture.destroy();
   });
+
+  describe('choice controls and array buttons', () => {
+    const choiceSchema = {
+      type: 'object',
+      properties: {
+        pick: { type: 'string', enum: ['a', 'b'] },
+        size: { type: 'string', enum: ['s', 'm'] },
+        ok: { type: 'boolean' },
+        flags: { type: 'array', items: { type: 'string', enum: ['x', 'y'] }, uniqueItems: true },
+        tags: { type: 'array', items: { type: 'string' } },
+      },
+    };
+    const choiceLayout = [
+      'pick',
+      { key: 'size', type: 'radios' },
+      'ok',
+      { key: 'flags', type: 'checkboxes' },
+      'tags',
+    ];
+    const data = { pick: 'a', size: 's', ok: true, flags: ['x'], tags: ['t'] };
+
+    const renderForm = (options: any, layout: any[] = choiceLayout) => {
+      const fixture = TestBed.createComponent(JsonSchemaFormComponent);
+      const component = fixture.componentInstance;
+      component.framework = 'no-framework';
+      component.schema = choiceSchema;
+      component.layout = layout;
+      component.data = data;
+      component.options = options;
+      fixture.detectChanges();
+      return fixture;
+    };
+
+    const controls = (fixture: ComponentFixture<JsonSchemaFormComponent>): HTMLInputElement[] =>
+      Array.from(fixture.nativeElement.querySelectorAll(
+        'select, input[type="radio"], input[type="checkbox"]'));
+    const addButton = (fixture: ComponentFixture<JsonSchemaFormComponent>): HTMLButtonElement =>
+      Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>)
+        .find(button => /^Add/.test(button.textContent.trim()));
+
+    it('leaves choice controls and the add button enabled by default', () => {
+      const fixture = renderForm({});
+      expect(controls(fixture).length).toBe(6);
+      expect(controls(fixture).every(control => !control.disabled)).toBe(true);
+      expect(addButton(fixture).disabled).toBe(false);
+      fixture.destroy();
+    });
+
+    for (const option of ['formReadonly', 'formDisabled']) {
+      it(`locks choice controls and the add button with ${option}`, () => {
+        const fixture = renderForm({ [option]: true });
+        expect(controls(fixture).length).toBe(6);
+        expect(controls(fixture).filter(control => !control.disabled)).toEqual([]);
+        expect(addButton(fixture)?.disabled ?? true).toBe(true);
+        fixture.destroy();
+      });
+    }
+
+    it('keeps read only choice values in the data', () => {
+      const fixture = renderForm({ formReadonly: true });
+      expect(fixture.componentInstance.jsf.data).toEqual(data);
+      fixture.destroy();
+    });
+
+    it('locks a single choice control marked readonly in the layout', () => {
+      const fixture = renderForm({}, [{ key: 'pick', readonly: true }, 'ok']);
+      const [select, checkbox] = controls(fixture);
+      expect(select.disabled).toBe(true);
+      expect(checkbox.disabled).toBe(false);
+      fixture.destroy();
+    });
+  });
 });
+

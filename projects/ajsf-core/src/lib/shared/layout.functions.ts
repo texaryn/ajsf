@@ -602,6 +602,7 @@ function appendArrayAddButton(
       listItems: node.options.listItems,
       maxItems: node.options.maxItems,
       minItems: node.options.minItems,
+      ...(isFormLocked(context.jsf) && { readonly: true }),
       removable: false,
       title: buttonText,
       tupleItems: node.options.tupleItems,
@@ -613,6 +614,10 @@ function appendArrayAddButton(
   };
   node.items.push(button);
   applyArrayButtonStyle(node, button);
+}
+
+function isFormLocked(jsf: any): boolean {
+  return !!(jsf.formOptions?.formReadonly || jsf.formOptions?.formDisabled);
 }
 
 function shouldAddArrayButton(node: any): boolean {
@@ -1205,6 +1210,7 @@ function addSchemaListButton(
       listItems: newNode.options.listItems,
       maxItems: newNode.options.maxItems,
       minItems: newNode.options.minItems,
+      ...(isFormLocked(jsf) && { readonly: true }),
       removable: false,
       title: buttonText,
       tupleItems: newNode.options.tupleItems,
