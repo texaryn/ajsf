@@ -335,6 +335,19 @@ describe('JsonSchemaFormService', () => {
       expect(jsf.formOptions.addSubmit).toEqual('auto');
     });
 
+    it('reads returnEmptyFields from defautWidgetOptions when the top level does not set it', () => {
+      jsf.setOptions({ defautWidgetOptions: { returnEmptyFields: true } });
+      expect(jsf.formOptions.returnEmptyFields).toBe(true);
+    });
+
+    it('prefers a top level returnEmptyFields over the defautWidgetOptions one', () => {
+      jsf.setOptions({
+        returnEmptyFields: false,
+        defautWidgetOptions: { returnEmptyFields: true },
+      });
+      expect(jsf.formOptions.returnEmptyFields).toBe(false);
+    });
+
     it('can be called repeatedly, later calls winning', () => {
       jsf.setOptions({ framework: 'a' });
       jsf.setOptions({ framework: 'b' });
@@ -456,13 +469,10 @@ describe('JsonSchemaFormService', () => {
       expect(jsf.isValid).toBe(true);
     });
 
-    it('drops empty arrays and objects because returnEmptyFields is read off the wrong level', () => {
-      // BUG: the default lives at formOptions.defautWidgetOptions.returnEmptyFields,
-      // but validateData reads formOptions.returnEmptyFields, which is undefined.
-      // formatFormData therefore always runs with returnEmptyFields falsy.
+    it('drops empty fields by default', () => {
       buildForm(personSchema, null, { name: 'Bob' });
-      expect(jsf.formOptions.returnEmptyFields).toBeUndefined();
-      expect(jsf.formOptions.defautWidgetOptions.returnEmptyFields).toBe(true);
+      expect(jsf.formOptions.returnEmptyFields).toBe(false);
+      expect('returnEmptyFields' in jsf.formOptions.defautWidgetOptions).toBe(false);
 
       jsf.validateData({ name: 'Bobby', age: null, tags: [] });
 
