@@ -281,3 +281,73 @@ describe('Material widget integration', () => {
     });
   });
 });
+
+@Component({
+    template: `
+    <json-schema-form
+      [schema]="schema"
+      [data]="data"
+      [options]="options"
+      [framework]="'material-design'"
+    ></json-schema-form>`,
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [MaterialDesignFrameworkModule]
+})
+class OptionsHostComponent {
+  schema: any = {
+    type: 'object',
+    properties: {
+      name: { type: 'string' },
+      tags: { type: 'array', items: { type: 'string' } },
+    },
+  };
+  data: any = { name: 'Ada', tags: ['x', 'y'] };
+  options: any = {};
+}
+
+describe('Material form-wide disabled and readonly', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [OptionsHostComponent, NoopAnimationsModule],
+    }).compileComponents();
+  });
+
+  function render(options: any): ComponentFixture<OptionsHostComponent> {
+    const fixture = TestBed.createComponent(OptionsHostComponent);
+    fixture.componentInstance.options = options;
+    fixture.detectChanges();
+    return fixture;
+  }
+
+  const nameInput = (fixture: ComponentFixture<OptionsHostComponent>): HTMLInputElement =>
+    fixture.nativeElement.querySelector('input[name="name"]');
+  const submitButton = (fixture: ComponentFixture<OptionsHostComponent>): HTMLButtonElement =>
+    fixture.nativeElement.querySelector('button[type="submit"]');
+  const removeButtons = (fixture: ComponentFixture<OptionsHostComponent>) =>
+    fixture.nativeElement.querySelectorAll('.close-button, button[aria-label="Remove"]');
+
+  it('shows editable fields and remove buttons by default', () => {
+    const fixture = render({});
+    expect(nameInput(fixture).disabled).toBe(false);
+    expect(nameInput(fixture).readOnly).toBe(false);
+    expect(removeButtons(fixture).length).toBeGreaterThan(0);
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+
+  it('disables every field and the submit button with formDisabled', () => {
+    const fixture = render({ formDisabled: true });
+    expect(nameInput(fixture).disabled).toBe(true);
+    expect(nameInput(fixture).value).toBe('Ada');
+    expect(removeButtons(fixture)).toHaveLength(0);
+    expect(submitButton(fixture).disabled).toBe(true);
+  });
+
+  it('makes every field read only with formReadonly, keeping submit enabled', () => {
+    const fixture = render({ formReadonly: true });
+    expect(nameInput(fixture).readOnly).toBe(true);
+    expect(nameInput(fixture).disabled).toBe(false);
+    expect(removeButtons(fixture)).toHaveLength(0);
+    expect(submitButton(fixture).disabled).toBe(false);
+  });
+});

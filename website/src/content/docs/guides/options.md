@@ -19,6 +19,8 @@ Pass options through the `options` input, or as `options` inside the combined `f
 | `addSubmit` | `'auto'` | `true` or `'auto'` appends a Submit button when the layout has no `submit` item, including a custom layout. `false` never adds one. |
 | `autocomplete` | `true` | Sets `autocomplete="on"` or `"off"` on the `<form>` element. |
 | `disableInvalidSubmit` | `true` | Disables the submit button while the form is invalid. A submit item with its own `disabled` option keeps that value. |
+| `formDisabled` | `false` | Disables every field, hides array add, remove and reorder controls, and disables the submit and reset buttons. Values stay in the data. Disabling the form through `ngModel` or a reactive form control has the same effect, and keeps values the user has typed. |
+| `formReadonly` | `false` | Makes every field read only and hides array add, remove and reorder controls, overriding `readonly: false` on a layout item. Buttons stay enabled. In Bootstrap and the plain framework, selects, checkboxes and radios ignore `readonly`, as they do for the per-field option. |
 | `returnEmptyFields` | `false` | `true` keeps empty fields in the submitted data, as `""`, `0`, `null` or an empty container depending on the type. Those values can fail `format`, `enum`, `minLength` or `minimum`, which makes the form invalid. `defautWidgetOptions.returnEmptyFields` is read when this key is not set. |
 | `setSchemaDefaults` | `'auto'` | Fills schema `default` values into the form. `'auto'` fills them only when no data was given, `true` always fills them, `false` never does. |
 | `setLayoutDefaults` | `'auto'` | Applies `default` values set on layout items, with the same three values. `'auto'` also applies them to new array items. |
@@ -50,4 +52,4 @@ These keys sit under `defautWidgetOptions` and apply to every item. A single ite
 
 ## Keys with no effect
 
-`formReadonly`, `formDisabled`, `pristine` and `supressPropertyTitles` appear in the defaults but change nothing.
+`pristine` and `supressPropertyTitles` appear in the defaults but change nothing.

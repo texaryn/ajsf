@@ -47,7 +47,9 @@ export class SubmitComponent implements OnInit {
     this.options = this.layoutNode.options || {};
     this.jsf.initializeControl(this);
     this.initialFormValues = cloneDeep(this.jsf.formGroup?.getRawValue());
-    if (hasOwn(this.options, 'disabled')) {
+    if (this.jsf.formOptions.formDisabled) {
+      this.controlDisabled = true;
+    } else if (hasOwn(this.options, 'disabled')) {
       this.controlDisabled = this.options.disabled;
     } else if (this.layoutNode.type !== 'reset' && this.jsf.formOptions.disableInvalidSubmit) {
       this.controlDisabled = !this.jsf.isValid;

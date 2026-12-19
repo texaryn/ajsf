@@ -998,6 +998,11 @@ export function updateInputOptions(layoutNode, schema, jsf) {
   }
 
   updateTypeaheadOptions(newOptions);
+  if (layoutNode.dataPointer &&
+    (jsf.formOptions.formReadonly || jsf.formOptions.formDisabled)
+  ) {
+    newOptions.readonly = true;
+  }
   layoutNode.options = newOptions;
 }
 

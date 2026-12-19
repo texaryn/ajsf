@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NoFrameworkModule } from './framework-library/no-framework.module';
 import { JsonSchemaFormComponent } from './json-schema-form.component';
 import { JsonSchemaFormModule } from './json-schema-form.module';
@@ -347,6 +348,153 @@ describe('JsonSchemaFormComponent input updates', () => {
     const shorthand = normalize({ name: { type: 'string' } });
     expect(component.jsf.JsonFormCompatibility).toBe(true);
     expect(shorthand.properties.name).toEqual({ type: 'string' });
+    fixture.destroy();
+  });
+});
+
+@Component({
+  standalone: true,
+  imports: [JsonSchemaFormModule, NoFrameworkModule, FormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <json-schema-form
+      [schema]="schema"
+      [options]="options"
+      framework="no-framework"
+      [(ngModel)]="model"
+      [disabled]="disabled"
+    ></json-schema-form>`,
+})
+class NgModelHost {
+  schema = {
+    type: 'object',
+    properties: {
+      name: { type: 'string' },
+      tags: { type: 'array', items: { type: 'string' } },
+    },
+  };
+  options: any = {};
+  model: any = { name: 'Ada', tags: ['x'] };
+  disabled = false;
+}
+
+@Component({
+  standalone: true,
+  imports: [JsonSchemaFormModule, NoFrameworkModule, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
+    <json-schema-form
+      [schema]="schema"
+      framework="no-framework"
+      [formControl]="control"
+    ></json-schema-form>`,
+})
+class ReactiveHost {
+  schema = { type: 'object', properties: { name: { type: 'string' } } };
+  control = new FormControl<any>({ name: 'Ada' });
+}
+
+describe('JsonSchemaFormComponent form-wide disabled and readonly', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [NgModelHost] }).compileComponents();
+  });
+
+  const render = async (setup: (host: NgModelHost) => void = () => {}) => {
+    const fixture = TestBed.createComponent(NgModelHost);
+    setup(fixture.componentInstance);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  const nameInput = (fixture: ComponentFixture<NgModelHost>): HTMLInputElement =>
+    fixture.nativeElement.querySelector('input[name="name"]');
+
+  const submitButton = (fixture: ComponentFixture<NgModelHost>): HTMLInputElement =>
+    fixture.nativeElement.querySelector('input[type="submit"]');
+
+  const form = (fixture: ComponentFixture<NgModelHost>): JsonSchemaFormComponent =>
+    fixture.debugElement.children[0].componentInstance;
+
+  it('leaves the form editable by default', async () => {
+    const fixture = await render();
+    expect(nameInput(fixture).disabled).toBe(false);
+    expect(nameInput(fixture).readOnly).toBe(false);
+    expect(submitButton(fixture).disabled).toBe(false);
+    fixture.destroy();
+  });
+
+  it('makes every field read only with formReadonly, keeping submit enabled', async () => {
+    const fixture = await render(host => host.options = { formReadonly: true });
+    expect(nameInput(fixture).readOnly).toBe(true);
+    expect(nameInput(fixture).disabled).toBe(false);
+    expect(submitButton(fixture).disabled).toBe(false);
+    expect(form(fixture).jsf.layout.find(node => node.name === 'tags').options.readonly)
+      .toBe(true);
+    fixture.destroy();
+  });
+
+  it('lets formReadonly win over a layout item that sets readonly false', async () => {
+    const fixture = await render(host => host.options = { formReadonly: true });
+    const component = form(fixture);
+    component.layout = [{ key: 'name', readonly: false }];
+    component.initializeForm();
+    expect(component.jsf.layout.find(node => node.name === 'name').options.readonly)
+      .toBe(true);
+    fixture.destroy();
+  });
+
+  it('disables every field and the submit button with formDisabled', async () => {
+    const fixture = await render(host => host.options = { formDisabled: true });
+    expect(form(fixture).jsf.formGroup.disabled).toBe(true);
+    expect(nameInput(fixture).disabled).toBe(true);
+    expect(submitButton(fixture).disabled).toBe(true);
+    expect(fixture.componentInstance.model).toEqual({ name: 'Ada', tags: ['x'] });
+    fixture.destroy();
+  });
+
+  it('disables the form when its ngModel is disabled, and enables it again', async () => {
+    const fixture = await render(host => host.disabled = true);
+    expect(form(fixture).jsf.formGroup.disabled).toBe(true);
+    expect(nameInput(fixture).disabled).toBe(true);
+    expect(submitButton(fixture).disabled).toBe(true);
+    expect(fixture.componentInstance.model).toEqual({ name: 'Ada', tags: ['x'] });
+
+    fixture.componentInstance.disabled = false;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(form(fixture).jsf.formGroup.disabled).toBe(false);
+    expect(nameInput(fixture).disabled).toBe(false);
+    expect(submitButton(fixture).disabled).toBe(false);
+    expect(fixture.componentInstance.model).toEqual({ name: 'Ada', tags: ['x'] });
+    fixture.destroy();
+  });
+
+  it('keeps an edited value when a reactive form control disables the form', async () => {
+    const fixture = TestBed.createComponent(ReactiveHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const input = (): HTMLInputElement => fixture.nativeElement.querySelector('input[name="name"]');
+    input().value = 'Grace';
+    input().dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    fixture.componentInstance.control.disable();
+    fixture.detectChanges();
+
+    expect(input().disabled).toBe(true);
+    expect(input().value).toBe('Grace');
+
+    fixture.componentInstance.control.enable();
+    fixture.detectChanges();
+
+    expect(input().disabled).toBe(false);
+    expect(input().value).toBe('Grace');
+    expect(fixture.componentInstance.control.value).toEqual({ name: 'Grace' });
     fixture.destroy();
   });
 });

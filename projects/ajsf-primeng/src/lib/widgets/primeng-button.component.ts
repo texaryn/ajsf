@@ -42,7 +42,9 @@ export class PrimengButtonComponent implements OnInit {
   ngOnInit() {
     this.options = this.layoutNode.options || {};
     this.jsf.initializeControl(this);
-    if (hasOwn(this.options, 'disabled')) {
+    if (this.jsf.formOptions.formDisabled) {
+      this.controlDisabled = true;
+    } else if (hasOwn(this.options, 'disabled')) {
       this.controlDisabled = this.options.disabled;
     } else if (this.jsf.formOptions.disableInvalidSubmit) {
       this.controlDisabled = !this.jsf.isValid;
