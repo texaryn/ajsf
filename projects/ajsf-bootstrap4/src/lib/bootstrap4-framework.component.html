@@ -29,7 +29,7 @@
     [class.d-flex]="showRemoveButton"
     [class.align-items-center]="showRemoveButton && options?.isInputWidget"
     [class.align-items-start]="showRemoveButton && !options?.isInputWidget"
-    [class.is-invalid]="options?.enableErrorState && formControl?.errors &&
+    [class.is-invalid]="options?.enableErrorState && formControl?.errors && showState('errors') &&
           (formControl?.touched || formControl?.dirty || options?.feedbackOnRender)">
     <div [class.input-group]="options?.fieldAddonLeft || options?.fieldAddonRight"
          [class.flex-grow-1]="showRemoveButton">

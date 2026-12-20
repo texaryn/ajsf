@@ -231,7 +231,7 @@ function normalizeLayoutDataPointer(node: any): void {
 function buildDataPointerNode(node: any, context: LayoutBuildContext): void {
   const nodeContext = resolveLayoutNodeSchema(node, context);
   configureLayoutNodeFromSchema(node, nodeContext, context);
-  normalizeLayoutNodeOptions(node);
+  normalizeLayoutNodeOptions(node, context.jsf.formOptions?.supressPropertyTitles);
   registerLayoutNodeWidget(node, nodeContext, context);
   if (node.dataType === 'array') {
     inferArrayItemsFromSchema(node, nodeContext, context);
@@ -370,8 +370,8 @@ function reconcileArrayItemCounts(node: any): void {
   }
 }
 
-function normalizeLayoutNodeOptions(node: any): void {
-  if (!node.options.title && !/^\d+$/.test(node.name)) {
+function normalizeLayoutNodeOptions(node: any, supressPropertyTitles: boolean): void {
+  if (!node.options.title && !supressPropertyTitles && !/^\d+$/.test(node.name)) {
     node.options.title = fixTitle(node.name);
   }
   if (!hasOwn(node.options, 'copyValueTo')) return;
@@ -806,7 +806,9 @@ function buildSchemaLayout(
     data.nodeDataMap.set('disabled', !!newNode.options.disabled);
   }
   updateInputOptions(newNode, schema, jsf);
-  if (!newNode.options.title && newNode.name && !/^\d+$/.test(newNode.name)) {
+  if (!newNode.options.title && newNode.name && !/^\d+$/.test(newNode.name) &&
+    !jsf.formOptions?.supressPropertyTitles
+  ) {
     newNode.options.title = fixTitle(newNode.name);
   }
 

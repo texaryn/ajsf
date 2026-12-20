@@ -571,3 +571,107 @@ describe('JsonSchemaFormComponent form-wide disabled and readonly', () => {
   });
 });
 
+describe('JsonSchemaFormComponent pristine, supressPropertyTitles and debug', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [JsonSchemaFormModule, NoFrameworkModule],
+    }).compileComponents();
+  });
+
+  const render = (schema: any, data: any, options: any = {}) => {
+    const fixture = TestBed.createComponent(JsonSchemaFormComponent);
+    const component = fixture.componentInstance;
+    component.framework = 'no-framework';
+    component.schema = schema;
+    component.data = data;
+    component.options = options;
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  const nodeOptions = (fixture: ComponentFixture<JsonSchemaFormComponent>, name: string) =>
+    fixture.componentInstance.jsf.layout.find(node => node.name === name).options;
+
+  const shortName = { type: 'object', properties: { name: { type: 'string', minLength: 3 } } };
+
+  it('titles a property from its name unless supressPropertyTitles is set', () => {
+    const schema = {
+      type: 'object',
+      properties: {
+        firstName: { type: 'string' },
+        last: { type: 'string', title: 'Surname' },
+      },
+    };
+    const titled = render(schema, {});
+    expect(nodeOptions(titled, 'firstName').title).toBe('First Name');
+
+    const suppressed = render(schema, {}, { supressPropertyTitles: true });
+    expect(nodeOptions(suppressed, 'firstName').title).toBeUndefined();
+    expect(nodeOptions(suppressed, 'last').title).toBe('Surname');
+    titled.destroy();
+    suppressed.destroy();
+  });
+
+  it('renders no derived title for any kind of field with supressPropertyTitles', () => {
+    const schema = {
+      type: 'object',
+      properties: {
+        firstName: { type: 'string' },
+        tags: { type: 'array', items: { type: 'string' } },
+        addr: { type: 'object', properties: { city: { type: 'string' } } },
+        last: { type: 'string', title: 'Surname' },
+      },
+    };
+    const fixture = render(schema, { tags: ['x'] }, { supressPropertyTitles: true });
+    const titles = Array.from(fixture.nativeElement.querySelectorAll('label, legend'))
+      .map((element: HTMLElement) => element.textContent.trim())
+      .filter(Boolean);
+    expect(titles).toEqual(['Surname']);
+    fixture.destroy();
+  });
+
+  it('shows errors on an unchanged field by default', () => {
+    const fixture = render(shortName, { name: 'A' });
+    expect(nodeOptions(fixture, 'name').errorMessage).toMatch(/3 characters/);
+    fixture.destroy();
+  });
+
+  it('hides errors until the field changes when pristine.errors is false', () => {
+    const fixture = render(shortName, { name: 'A' }, { pristine: { errors: false } });
+    expect(nodeOptions(fixture, 'name').errorMessage).toBeNull();
+
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input[name="name"]');
+    input.value = 'B';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(nodeOptions(fixture, 'name').errorMessage).toMatch(/3 characters/);
+    fixture.destroy();
+  });
+
+  it('renders no debug output by default', () => {
+    const fixture = render(shortName, { name: 'Ada' });
+    expect(fixture.nativeElement.textContent).not.toContain('Debug output');
+    fixture.destroy();
+  });
+
+  it('shows the live data, validity and errors when debug is set', () => {
+    const fixture = render(shortName, { name: 'Ada' }, { debug: true });
+    const debugText = () => fixture.nativeElement.querySelector('pre').textContent;
+    expect(JSON.parse(debugText())).toEqual({
+      data: { name: 'Ada' }, isValid: true, validationErrors: {},
+    });
+
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input[name="name"]');
+    input.value = 'A';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const output = JSON.parse(debugText());
+    expect(output.data).toEqual({ name: 'A' });
+    expect(output.isValid).toBe(false);
+    expect(Object.keys(output.validationErrors)).toEqual(['/name']);
+    fixture.destroy();
+  });
+});
+
