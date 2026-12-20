@@ -98,6 +98,8 @@ export class JsonSchemaFormComponent implements ControlValueAccessor, OnChanges,
   formValueSubscription: any = null;
   formInitialized = false;
   objectWrap = false; // Is non-object input schema wrapped in an object?
+  private disabledState = false;
+  private retainedFormValues: any = null;
 
   formValuesInput: string; // Name of the input providing the form data
   previousInputs: { // Previous input values, to detect which input triggers onChanges
@@ -236,10 +238,13 @@ export class JsonSchemaFormComponent implements ControlValueAccessor, OnChanges,
   }
 
   setDisabledState(isDisabled: boolean) {
-    if (this.jsf.formOptions.formDisabled !== !!isDisabled) {
-      this.jsf.formOptions.formDisabled = !!isDisabled;
-      this.initializeForm();
-    }
+    if (this.disabledState === !!isDisabled) { return; }
+    this.disabledState = !!isDisabled;
+    if (!this.formInitialized || !this.jsf.formGroup) { return; }
+    const formValues = this.jsf.formGroup.getRawValue();
+    this.retainedFormValues = this.objectWrap ? formValues['1'] : formValues;
+    this.initializeForm();
+    this.changeDetector.markForCheck();
   }
 
   updateForm() {
@@ -349,6 +354,10 @@ export class JsonSchemaFormComponent implements ControlValueAccessor, OnChanges,
       // schemaRecursiveRefMap, & dataRecursiveRefMap
       this.initializeLayout();    // Update layout, layoutRefLibrary,
       this.initializeData();      // Update formValues
+      if (this.retainedFormValues !== null) {
+        this.jsf.formValues = this.retainedFormValues;
+        this.retainedFormValues = null;
+      }
       this.activateForm();        // Update dataMap, templateRefLibrary,
       // formGroupTemplate, formGroup
 
@@ -415,6 +424,9 @@ export class JsonSchemaFormComponent implements ControlValueAccessor, OnChanges,
     }
     if (isObject(this.form) && isObject(this.form.tpldata)) {
       this.jsf.setTpldata(this.form.tpldata);
+    }
+    if (this.disabledState) {
+      this.jsf.formOptions.formDisabled = true;
     }
   }
 
@@ -735,6 +747,10 @@ export class JsonSchemaFormComponent implements ControlValueAccessor, OnChanges,
         this.jsf.formOptions.setLayoutDefaults !== true
       ) {
         this.setFormValues(this.jsf.formValues);
+      }
+
+      if (this.jsf.formOptions.formDisabled) {
+        this.jsf.formGroup.disable({ emitEvent: false });
       }
 
       // Subscribe to form changes to output live data, validation, and errors

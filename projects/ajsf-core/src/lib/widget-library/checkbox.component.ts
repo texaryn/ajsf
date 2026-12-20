@@ -9,7 +9,7 @@ import { JsonSchemaFormService } from '../json-schema-form.service';
     <label
       [attr.for]="'control' + layoutNode?._id"
       [class]="options?.itemLabelHtmlClass || ''">
-      @if (boundControl) {
+      @if (boundControl && !options?.readonly) {
         <input
           [formControl]="formControl"
           [attr.aria-describedby]="'control' + layoutNode?._id + 'Status'"
@@ -23,7 +23,7 @@ import { JsonSchemaFormService } from '../json-schema-form.service';
           type="checkbox"
           (click)="handleClick($event)">
       }
-      @if (!boundControl) {
+      @if (!boundControl || options?.readonly) {
         <input
           [attr.aria-describedby]="'control' + layoutNode?._id + 'Status'"
           [checked]="isChecked ? 'checked' : null"
@@ -31,7 +31,7 @@ import { JsonSchemaFormService } from '../json-schema-form.service';
         [class]="(options?.fieldHtmlClass || '') + (isChecked ?
           (' ' + (options?.activeClass || '') + ' ' + (options?.style?.selected || '')) :
           (' ' + (options?.style?.unselected || '')))"
-          [disabled]="controlDisabled"
+          [disabled]="controlDisabled || options?.readonly"
           [id]="'control' + $safeNavigationMigration(layoutNode?._id)"
           [name]="controlName"
           [readonly]="options?.readonly ? 'readonly' : null"

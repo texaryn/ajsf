@@ -21,6 +21,21 @@ describe('PrimengButtonComponent', () => {
     expect(component.controlDisabled).toBe(true);
   });
 
+  it('disables the button on a formDisabled form, over options.disabled', () => {
+    const jsf = {
+      initializeControl: vi.fn(),
+      updateValue: vi.fn(),
+      formOptions: { formDisabled: true, disableInvalidSubmit: true },
+      isValid: true,
+      isValidChanges: { subscribe: vi.fn() },
+    };
+    const c = new PrimengButtonComponent(jsf as any);
+    c.layoutNode = { type: 'submit', options: { disabled: false } };
+    c.ngOnInit();
+    expect(c.controlDisabled).toBe(true);
+    expect(jsf.isValidChanges.subscribe).not.toHaveBeenCalled();
+  });
+
   it('subscribes to isValidChanges when disableInvalidSubmit is set', () => {
     const jsf = {
       initializeControl: vi.fn(),

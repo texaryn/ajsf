@@ -16,7 +16,7 @@ import { JsonSchemaFormService } from '../json-schema-form.service';
           [style.display]="options?.notitle ? 'none' : ''"
         [innerHTML]="$safeNavigationMigration(options?.title)"></label>
       }
-      @if (boundControl) {
+      @if (boundControl && !options?.readonly) {
         <select
           [formControl]="formControl"
           [attr.aria-describedby]="'control' + layoutNode?._id + 'Status'"
@@ -49,13 +49,13 @@ import { JsonSchemaFormService } from '../json-schema-form.service';
           }
         </select>
       }
-      @if (!boundControl) {
+      @if (!boundControl || options?.readonly) {
         <select
           [attr.aria-describedby]="'control' + layoutNode?._id + 'Status'"
           [attr.readonly]="options?.readonly ? 'readonly' : null"
           [attr.required]="options?.required"
           [class]="options?.fieldHtmlClass || ''"
-          [disabled]="controlDisabled"
+          [disabled]="controlDisabled || options?.readonly"
           [id]="'control' + $safeNavigationMigration(layoutNode?._id)"
           [name]="controlName"
           (change)="updateValue($event)">
