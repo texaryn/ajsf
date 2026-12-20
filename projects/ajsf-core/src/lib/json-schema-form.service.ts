@@ -303,6 +303,7 @@ export class JsonSchemaFormService {
     framework: 'no-framework', // The framework to load
     loadExternalAssets: false, // Load external css and JavaScript for framework?
     pristine: { errors: true, success: true },
+    returnEmptyFields: false, // Keep fields that contain no data in the submitted data?
     supressPropertyTitles: false,
     setSchemaDefaults: 'auto', // Set fefault values from schema?
     // true = always set (unless overridden by layout default or formValues)
@@ -335,7 +336,6 @@ export class JsonSchemaFormService {
       // 'disabled') as an explicit override, so a default made
       // disableInvalidSubmit unreachable for any layout-declared submit.
       readonly: false, // Set control as read only? (not editable, but included in output)
-      returnEmptyFields: true, // return values for fields that contain no data?
       validationMessages: {} // set by setLanguage()
     }
   };
@@ -509,6 +509,12 @@ export class JsonSchemaFormService {
         delete addOptions.defaultOptions;
       }
       if (isObject(addOptions.defautWidgetOptions)) {
+        if (hasOwn(addOptions.defautWidgetOptions, 'returnEmptyFields')) {
+          if (!hasOwn(addOptions, 'returnEmptyFields')) {
+            addOptions.returnEmptyFields = addOptions.defautWidgetOptions.returnEmptyFields;
+          }
+          delete addOptions.defautWidgetOptions.returnEmptyFields;
+        }
         Object.assign(
           this.formOptions.defautWidgetOptions,
           addOptions.defautWidgetOptions
