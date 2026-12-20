@@ -363,6 +363,11 @@ export class JsonSchemaFormService {
     this.defaultFormOptions.defautWidgetOptions.validationMessages = cloneDeep(
       validationMessages
     );
+    if (this.formOptions?.defautWidgetOptions) {
+      this.formOptions.defautWidgetOptions.validationMessages = cloneDeep(
+        validationMessages
+      );
+    }
   }
 
   getData() {
